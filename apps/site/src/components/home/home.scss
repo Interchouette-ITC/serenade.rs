@@ -65,11 +65,15 @@
   }
 
   .myfeed {
+    flex-shrink: 0;
     background: #fff;
     border-color: #6b3fa0;
+    white-space: nowrap;
+
     &:hover {
       background: #f5f0fa;
     }
+
     > a {
       color: #6b3fa0;
     }
@@ -77,11 +81,13 @@
 
   .hero__note-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.3rem;
   }
 
   .hero .hero__notes .mcp-link {
+    flex-shrink: 0;
     padding: 0;
     background: #12110e;
     white-space: nowrap;
@@ -100,21 +106,10 @@
   }
 
   .closing__links {
-    display: inline-flex;
-    max-width: 100%;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .closing__buttons {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    align-items: center;
     gap: 0.6rem;
-  }
-
-  .closing__mcp {
-    margin-top: 2rem;
   }
 
   .button {
