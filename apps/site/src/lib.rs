@@ -208,6 +208,7 @@ mod tests {
             "host === \"serenade.rs\" || host.endsWith(\".serenade.rs\")",
             "localhost",
             "127.0.0.1",
+            "itc-consent-needed",
             "onrender.com",
             "page_view",
             "internal_nav_click",
@@ -217,6 +218,7 @@ mod tests {
             "site_section",
             "visibilitychange",
             "readConsent() === value",
+            "pageConsent",
             "analytics_storage: \"granted\"",
             "page_location",
             "page_referrer",
@@ -254,10 +256,12 @@ mod tests {
         );
         assert!(body.contains("consent-banner__accept"));
         assert!(body.contains("consent-banner__decline"));
+        assert!(body.contains("consent-banner__error"));
         assert!(body.contains("consent-banner__cat"));
-        assert!(body.contains("/serenade-cat-seal.png"));
-        assert!(body.contains("analytics cookies"));
-        assert!(body.contains("how Serenade is used"));
+        assert!(body.contains("/serenade-consent-cat.png"));
+        assert!(body.contains("Analytics cookies"));
+        assert!(body.contains("show us how Serenade is cuddled"));
+        assert!(body.contains("Want a bite?"));
     }
 
     #[test]
