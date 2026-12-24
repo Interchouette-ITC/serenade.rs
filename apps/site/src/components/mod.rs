@@ -3,6 +3,7 @@ use rangular::host::{Host, HostError, Value};
 pub mod architecture;
 #[path = "components.rs"]
 pub mod components_page;
+pub mod consent_banner;
 pub mod getting_started;
 pub mod home;
 pub mod site_footer;
