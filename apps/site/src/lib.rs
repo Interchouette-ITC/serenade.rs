@@ -218,6 +218,9 @@ mod tests {
             "visibilitychange",
             "readConsent() === value",
             "analytics_storage: \"granted\"",
+            "page_location",
+            "page_referrer",
+            "itc-consent-needed",
         ] {
             assert!(
                 html.contains(expected),
@@ -240,12 +243,19 @@ mod tests {
         let banner = body
             .find("class=\"consent-banner\"")
             .expect("consent banner");
+        let footer_end = body.find("</footer>").expect("site footer");
         assert!(
             banner > shell,
             "consent banner must render after the site shell"
         );
+        assert!(
+            body[footer_end..banner].contains("</div>"),
+            "consent banner must render after the site shell closes"
+        );
         assert!(body.contains("consent-banner__accept"));
         assert!(body.contains("consent-banner__decline"));
+        assert!(body.contains("consent-banner__cat"));
+        assert!(body.contains("/serenade-cat-seal.png"));
         assert!(body.contains("analytics cookies"));
         assert!(body.contains("how Serenade is used"));
     }

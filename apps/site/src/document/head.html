@@ -67,6 +67,18 @@
       var value = readConsent();
       if (value === "granted" || value === "denied") {
         applyConsent(value);
+        return;
+      }
+      gtag("consent", "update", { analytics_storage: "denied" });
+      document.documentElement.classList.add("itc-consent-needed");
+    }
+
+    function sanitizeUrl(href) {
+      try {
+        var url = new URL(href);
+        return url.origin + url.pathname;
+      } catch (error) {
+        return "";
       }
     }
 
@@ -182,6 +194,12 @@
     document.head.appendChild(loader);
 
     gtag("js", new Date());
+    gtag("set", "page_location", sanitizeUrl(location.href));
+    gtag(
+      "set",
+      "page_referrer",
+      document.referrer ? sanitizeUrl(document.referrer) : "",
+    );
     gtag("config", "G-LX5NNQER1V", {
       cookie_domain: "serenade.rs",
       send_page_view: false,
