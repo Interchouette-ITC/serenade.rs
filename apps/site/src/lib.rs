@@ -8,8 +8,8 @@ mod document;
 
 use components::{
     architecture::Architecture, components_page::Components as ComponentsPage,
-    getting_started::GettingStarted, home::Home, site_footer::SiteFooter, site_header::SiteHeader,
-    site_layout::site_layout,
+    consent_banner::ConsentBanner, getting_started::GettingStarted, home::Home,
+    site_footer::SiteFooter, site_header::SiteHeader, site_layout::site_layout,
 };
 #[cfg(feature = "ssr")]
 pub use document::{PageMeta, render_document};
@@ -35,21 +35,24 @@ pub fn App() -> impl IntoView {
 
 #[component]
 pub(crate) fn SitePage(page: &'static str) -> impl IntoView {
-    site_layout(Box::new(move || {
-        view! {
-            <SiteHeader />
-            <main>
-                {match page {
-                    "getting-started" => view! { <GettingStarted /> }.into_any(),
-                    "architecture" => view! { <Architecture /> }.into_any(),
-                    "components" => view! { <ComponentsPage /> }.into_any(),
-                    _ => view! { <Home /> }.into_any(),
-                }}
-            </main>
-            <SiteFooter />
-        }
-        .into_any()
-    }))
+    view! {
+        {site_layout(Box::new(move || {
+            view! {
+                <SiteHeader />
+                <main>
+                    {match page {
+                        "getting-started" => view! { <GettingStarted /> }.into_any(),
+                        "architecture" => view! { <Architecture /> }.into_any(),
+                        "components" => view! { <ComponentsPage /> }.into_any(),
+                        _ => view! { <Home /> }.into_any(),
+                    }}
+                </main>
+                <SiteFooter />
+            }
+            .into_any()
+        }))}
+        <ConsentBanner />
+    }
 }
 
 #[cfg(any(feature = "hydrate", test))]
@@ -185,6 +188,80 @@ mod tests {
         }
         assert_eq!(html.matches("<title>").count(), 1);
         assert!(!html.contains("{{"));
+    }
+
+    #[test]
+    fn analytics_head_includes_ga4_consent_bootstrap() {
+        let html = render_seo_head("Title", "Description", "https://serenade.rs/");
+        for expected in [
+            "G-LX5NNQER1V",
+            "googletagmanager.com/gtag/js?id=G-LX5NNQER1V",
+            "analytics_storage: \"denied\"",
+            "ad_storage: \"denied\"",
+            "ad_user_data: \"denied\"",
+            "ad_personalization: \"denied\"",
+            "wait_for_update: 500",
+            "itc_consent",
+            "Domain=.serenade.rs",
+            "cookie_domain: \"serenade.rs\"",
+            "send_page_view: false",
+            "host === \"serenade.rs\" || host.endsWith(\".serenade.rs\")",
+            "localhost",
+            "127.0.0.1",
+            "itc-consent-needed",
+            "onrender.com",
+            "page_view",
+            "internal_nav_click",
+            "section_nav_click",
+            "outbound_click",
+            "copy_install_command",
+            "site_section",
+            "visibilitychange",
+            "readConsent() === value",
+            "pageConsent",
+            "analytics_storage: \"granted\"",
+            "page_location",
+            "page_referrer",
+            "itc-consent-needed",
+        ] {
+            assert!(
+                html.contains(expected),
+                "missing analytics output: {expected}\n{html}"
+            );
+        }
+        assert!(!html.contains("GTM-"));
+    }
+
+    #[test]
+    fn consent_banner_is_prerendered_outside_site_shell() {
+        let html = render(
+            "home",
+            meta("Title", "Description", "https://serenade.rs/"),
+            &DocumentAssets::default(),
+        );
+        let body_start = html.find("<body>").expect("document body");
+        let body = &html[body_start..];
+        let shell = body.find("class=\"site-shell").expect("site shell");
+        let banner = body
+            .find("class=\"consent-banner\"")
+            .expect("consent banner");
+        let footer_end = body.find("</footer>").expect("site footer");
+        assert!(
+            banner > shell,
+            "consent banner must render after the site shell"
+        );
+        assert!(
+            body[footer_end..banner].contains("</div>"),
+            "consent banner must render after the site shell closes"
+        );
+        assert!(body.contains("consent-banner__accept"));
+        assert!(body.contains("consent-banner__decline"));
+        assert!(body.contains("consent-banner__error"));
+        assert!(body.contains("consent-banner__cat"));
+        assert!(body.contains("/serenade-consent-cat.png"));
+        assert!(body.contains("Analytics cookies"));
+        assert!(body.contains("show us how Serenade is cuddled"));
+        assert!(body.contains("Want a bite?"));
     }
 
     #[test]
