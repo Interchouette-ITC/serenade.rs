@@ -217,6 +217,8 @@ mod tests {
             "copy_install_command",
             "site_section",
             "visibilitychange",
+            "pageshow",
+            "Max-Age=0",
             "readConsent() === value",
             "pageConsent",
             "analytics_storage: \"granted\"",

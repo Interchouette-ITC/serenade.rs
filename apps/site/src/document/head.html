@@ -48,16 +48,21 @@
 
     function readConsent() {
       var parts = document.cookie.split(";");
+      var value = "";
       for (var i = 0; i !== parts.length; i++) {
         var part = parts[i].trim();
         if (part.indexOf("itc_consent=") === 0) {
-          return part.slice(12);
+          var candidate = part.slice(12);
+          if (candidate === "granted" || candidate === "denied") {
+            value = candidate;
+          }
         }
       }
-      return "";
+      return value;
     }
 
     function writeConsent(value) {
+      document.cookie = "itc_consent=; Path=/; Max-Age=0";
       document.cookie =
         "itc_consent=" +
         value +
@@ -318,5 +323,6 @@
       }
     });
     window.addEventListener("focus", syncConsent);
+    window.addEventListener("pageshow", syncConsent);
   })();
 </script>
