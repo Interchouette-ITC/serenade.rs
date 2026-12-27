@@ -92,9 +92,9 @@ dependencies = [
 
 [[package]]
 name = "anyhow"
-version = "1.0.104"
+version = "1.0.105"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
 name = "argon2"
@@ -1462,9 +1462,9 @@ dependencies = [
 
 [[package]]
 name = "rangular"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0bd5324fbfbb4fa022564b610f9645535eea795ef296a15f7de6fe3b03e98437"
+checksum = "1bedfe8b0c464681ccc38ff325fadcfc2a45874a51e209007a9d37b5532220a5"
 dependencies = [
  "rangular-aot",
  "rangular-css",
@@ -1477,12 +1477,13 @@ dependencies = [
 
 [[package]]
 name = "rangular-aot"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "622c144e0a011d515a8c1c47a107e059a12632243583f96e4eb49c493d63d230"
+checksum = "8d0662e073958aa5fc5731780ad0401600d369cb5bf29d272ad409e78b366ccf"
 dependencies = [
  "proc-macro2",
  "quote",
+ "rangular-css",
  "rangular-expr",
  "rangular-host",
  "rangular-parser",
@@ -1492,9 +1493,9 @@ dependencies = [
 
 [[package]]
 name = "rangular-build"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "865e404681a8d79ccb76fbf62b01d18f0f39b59d23e8be7b2c1181a8b2107a96"
+checksum = "3b2e08d29bced867cb084d8f1294a8d77014e9796b0226134ed2482ed72c1fec"
 dependencies = [
  "rangular-aot",
  "rangular-css",
@@ -1502,36 +1503,36 @@ dependencies = [
 
 [[package]]
 name = "rangular-css"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1c179d624632b0eb55dd67e395e8baf0241f755cf32bfda7c23653997efb5e6"
+checksum = "744f07f291ff8bcd5add8b0a42a0c10ddbff1d61eb692b3fce778d0106e47359"
 dependencies = [
  "grass",
 ]
 
 [[package]]
 name = "rangular-expr"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f06dea48731ddcbf8c3bdb3ee9309e85b0f76100dae77ae4f16d0f5e910ccfe9"
+checksum = "a4e4c363a59820c1c3ab3aa70e0f4936618b1701c43f9c47b13ae7d10ca103f0"
 dependencies = [
  "rangular-host",
 ]
 
 [[package]]
 name = "rangular-host"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dca8569f5e43d10d7ccbb10214eba9474239f46126cecf80213527b795a1bc36"
+checksum = "db167eec7036b5564e6c7d03b15afefd06f1393c9ad792caa74cb736565e72c8"
 dependencies = [
  "regex",
 ]
 
 [[package]]
 name = "rangular-macros"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fea05f26e63c7d44cc4f82481e6fffaa84a3048533b392f8b3f6969218182509"
+checksum = "be124bc40e89c8b4929894647eeeeaef5ef7a25de1cfd1bbcbe5167c4df1a6eb"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1540,18 +1541,18 @@ dependencies = [
 
 [[package]]
 name = "rangular-parser"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1daab471f926d9cf57be0e3a1a32a22a3efa4c61e1b538756b0f91aa4fefcd05"
+checksum = "cb83f9a2877571de6af0f3038d8698b0ecb4983ef171de04ee2948f18602ad61"
 dependencies = [
  "rangular-expr",
 ]
 
 [[package]]
 name = "rangular-runtime"
-version = "1.1.0"
+version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a07ffa243191936fd3425b9d066a02c73022df4418466c39889e911c580e489"
+checksum = "75e3589928e1d6b744fe4aab87e52cbbfd12ef1a7b4a20073707feff0246d892"
 dependencies = [
  "rangular-expr",
  "rangular-host",
